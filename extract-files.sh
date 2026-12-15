@@ -72,7 +72,7 @@ function blob_fixup() {
             ;;
         vendor/etc/audio/sku_*/audio_policy_configuration.xml)
             [ "$2" = "" ] && return 0
-            sed -i '/Bluetooth Audio HAL for hearing aid/d; /bluetooth_qti_hearing_aid_audio_policy_configuration.xml/d' "${2}"
+            sed -i 's/Bluetooth Audio HAL for hearing aid/Bluetooth Audio HAL (software A2DP for LHDC)/; s/bluetooth_qti_hearing_aid_audio_policy_configuration.xml/bluetooth_qti_audio_policy_configuration.xml/' "${2}"
             ;;
         odm/etc/init/vendor.oplus.hardware.biometrics.fingerprint@2.1-service.rc)
             [ "$2" = "" ] && return 0
