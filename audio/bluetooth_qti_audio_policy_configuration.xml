@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Software A2DP output for LHDC v5, which the DSP cannot encode. The Bluetooth stack encodes LHDC in
+     software (A2DP_SOFTWARE_ENCODING_DATAPATH) and hands the session to Qualcomm's BT audio provider,
+     so this module uses Qualcomm's HAL (audio.bluetooth_qti.default.so), which reads that provider's
+     sessions. AOSP's audio.bluetooth.default does not: Qualcomm's provider replaces AOSP's registration.
+     Only AUDIO_FORMAT_LHDC is listed, so SBC/AAC/aptX/LDAC keep using the primary module (DSP offload). -->
+<module name="bluetooth_qti" halVersion="2.0">
+    <mixPorts>
+        <mixPort name="a2dp output" role="source"/>
+    </mixPorts>
+    <devicePorts>
+        <devicePort tagName="BT A2DP Out" type="AUDIO_DEVICE_OUT_BLUETOOTH_A2DP" role="sink"
+                    encodedFormats="AUDIO_FORMAT_LHDC">
+            <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                     samplingRates="44100 48000 88200 96000 192000" channelMasks="AUDIO_CHANNEL_OUT_STEREO"/>
+        </devicePort>
+        <devicePort tagName="BT A2DP Headphones" type="AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_HEADPHONES" role="sink"
+                    encodedFormats="AUDIO_FORMAT_LHDC">
+            <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                     samplingRates="44100 48000 88200 96000 192000" channelMasks="AUDIO_CHANNEL_OUT_STEREO"/>
+        </devicePort>
+        <devicePort tagName="BT A2DP Speaker" type="AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_SPEAKER" role="sink"
+                    encodedFormats="AUDIO_FORMAT_LHDC">
+            <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                     samplingRates="44100 48000 88200 96000 192000" channelMasks="AUDIO_CHANNEL_OUT_STEREO"/>
+        </devicePort>
+    </devicePorts>
+    <routes>
+        <route type="mix" sink="BT A2DP Out" sources="a2dp output"/>
+        <route type="mix" sink="BT A2DP Headphones" sources="a2dp output"/>
+        <route type="mix" sink="BT A2DP Speaker" sources="a2dp output"/>
+    </routes>
+</module>

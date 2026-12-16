@@ -4,6 +4,9 @@ ro.audio.ihaladaptervendorextension_enabled=true
 tunnel.audio.encode=true
 use.voice.path.for.pcm.voip=true
 
+# Bluetooth
+bluetooth.a2dp.source.lhdcv5_priority.config=5002
+
 # Brightness
 sys.brightness.disable_gamma_conversion=true
 
